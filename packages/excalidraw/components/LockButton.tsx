@@ -6,7 +6,7 @@ import { LockedIcon, UnlockedIcon } from "./icons";
 
 import type { ToolButtonSize } from "./ToolButton";
 
-type LockIconProps = {
+type LockButtonProps = {
   title?: string;
   name?: string;
   checked: boolean;
@@ -21,30 +21,37 @@ const ICONS = {
   UNCHECKED: UnlockedIcon,
 };
 
-export const LockButton = (props: LockIconProps) => {
+export const LockButton = ({
+  title,
+  name,
+  checked,
+  onChange,
+  isMobile,
+}: LockButtonProps) => {
+  const labelTitle = title ? `${title} — Q` : "Q";
+  const icon = checked ? ICONS.CHECKED : ICONS.UNCHECKED;
+
   return (
     <label
       className={clsx(
         "ToolIcon ToolIcon__lock",
         `ToolIcon_size_${DEFAULT_SIZE}`,
         {
-          "is-mobile": props.isMobile,
+          "is-mobile": isMobile,
         },
       )}
-      title={`${props.title} — Q`}
+      title={labelTitle}
     >
       <input
         className="ToolIcon_type_checkbox"
         type="checkbox"
-        name={props.name}
-        onChange={props.onChange}
-        checked={props.checked}
-        aria-label={props.title}
+        name={name}
+        onChange={onChange}
+        checked={checked}
+        aria-label={title}
         data-testid="toolbar-lock"
       />
-      <div className="ToolIcon__icon">
-        {props.checked ? ICONS.CHECKED : ICONS.UNCHECKED}
-      </div>
+      <div className="ToolIcon__icon">{icon}</div>
     </label>
   );
 };

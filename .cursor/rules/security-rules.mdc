@@ -1,0 +1,30 @@
+---
+description: "Security guardrails for code and reviews"
+globs: packages/**/*.ts,packages/**/*.tsx,excalidraw-app/**/*.ts,excalidraw-app/**/*.tsx
+alwaysApply: false
+---
+
+# Security Rules
+
+## Secrets and Sensitive Data
+
+- Never hardcode secrets, tokens, passwords, or private keys.
+- Do not commit credentials or `.env` values into source files or tests.
+- Redact sensitive values in logs, test fixtures, and examples.
+
+## Input and Output Safety
+
+- Treat all external/user input as untrusted and validate/sanitize it.
+- Avoid unsafe HTML injection patterns; do not bypass sanitization intentionally.
+- Validate URLs and external resource identifiers before use.
+
+## Access and Permissions
+
+- Follow least-privilege principles when adding new capabilities.
+- Do not broaden data access or permissions without explicit justification.
+
+## Dependencies and Risky Changes
+
+- No new dependencies without explicit approval.
+- Flag security-sensitive behavior changes in PR/summary notes.
+- Add tests for security-relevant logic (validation, sanitization, permissions).

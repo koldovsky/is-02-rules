@@ -1,0 +1,25 @@
+---
+description: "CSS styling conventions and guardrails"
+globs: **/*.css,**/*.scss
+alwaysApply: false
+---
+
+# CSS Conventions
+
+## Maintainability
+
+- Keep selectors shallow; avoid deeply nested or overly specific selectors.
+- Prefer class selectors over tag selectors for component styling.
+- Keep related declarations grouped and ordered consistently.
+
+## Tokens and Values
+
+- Prefer CSS variables (design tokens) over hardcoded colors, spacing, and sizes.
+- Avoid magic numbers unless they are clearly documented by context.
+- Reuse existing utility classes and shared styles before adding new ones.
+
+## Safety and Scope
+
+- Avoid `!important` unless there is no safe alternative.
+- Do not introduce global resets or broad overrides without explicit need.
+- Keep styles scoped to the feature/component to reduce side effects.

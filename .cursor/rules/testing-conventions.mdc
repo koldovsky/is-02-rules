@@ -1,0 +1,31 @@
+---
+description: "Testing standards for unit and component tests"
+globs: **/*.test.ts,**/*.test.tsx
+alwaysApply: false
+---
+
+# Testing Conventions
+
+## Coverage Expectations
+
+- Add or update tests for any behavior change.
+- Prefer focused tests near the changed code over broad snapshot-only tests.
+- Cover happy path and at least one failure/edge path when applicable.
+
+## Test Quality
+
+- Use clear test names that describe behavior, not implementation details.
+- Assert observable outcomes (rendered output, callbacks, state effects).
+- Keep tests deterministic; avoid real timers/network unless explicitly needed.
+- Reuse existing test utilities from the package before adding new helpers.
+
+## Safety
+
+- Do not use `it.only`/`describe.only` or leave skipped tests unintentionally.
+- Avoid overly broad snapshots that hide regressions.
+- Keep test data minimal and readable.
+
+## Agent Verification
+
+- Run the nearest relevant test file/suite after changes.
+- For shared/type-heavy changes, also run lint and typecheck.
