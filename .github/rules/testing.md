@@ -1,7 +1,15 @@
 # testing
 
-- Add or update tests for every behavior change.
-- Prioritize regression tests for bug fixes.
-- Keep tests deterministic and isolated.
-- Use `yarn test:app` for app-level verification when relevant.
+- Every behavior change must include updated or new tests.
+- Bug fixes require at least one regression test when feasible.
+- Keep tests deterministic and independent.
 
+## How to verify
+
+```zsh
+yarn test:app --watch=false
+yarn test:typecheck
+yarn test:code
+```
+
+- Confirm changed code paths are covered by at least one automated test.

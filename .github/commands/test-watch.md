@@ -1,14 +1,15 @@
 # test-watch
 
-Run tests in watch mode.
+Custom command to run app tests in watch mode.
 
-```zsh
-yarn test
-```
-
-Run app tests explicitly:
+## Steps
 
 ```zsh
 yarn test:app
 ```
 
+Single pass mode:
+
+```zsh
+yarn test:app --watch=false
+```

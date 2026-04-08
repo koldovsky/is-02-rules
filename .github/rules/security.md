@@ -1,7 +1,14 @@
 # security
 
 - Never commit secrets, tokens, or credentials.
-- Validate and sanitize untrusted inputs.
-- Prefer least-privilege configuration changes.
-- Flag dependency security concerns and propose safe upgrades.
+- Treat all external input as untrusted and validate/sanitize it.
+- Prefer least-privilege settings for config changes.
+- Upgrade vulnerable dependencies with minimal blast radius.
 
+## How to verify
+
+```zsh
+git --no-pager grep -nE "(api[_-]?key|secret|token|password)" -- ':!yarn.lock'
+```
+
+- Ensure no new sensitive literals were introduced.

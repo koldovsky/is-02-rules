@@ -1,7 +1,13 @@
 # excalidraw-app
 
-- Keep UI changes scoped to `excalidraw-app/`.
-- Prefer functional React components and hooks.
-- Follow existing state patterns (Jotai/app state conventions).
-- Add/adjust tests for behavior changes in app flows.
+- Keep UI/product behavior changes isolated inside `excalidraw-app/` when possible.
+- Use functional components and hooks; do not break hook rules.
+- Prefer existing state patterns already used in the app.
 
+## How to verify
+
+```zsh
+yarn test:app --watch=false
+```
+
+- Smoke-test the changed flow in local app start.

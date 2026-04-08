@@ -1,17 +1,18 @@
 # start-dev
 
-Start local development in this repository.
+Custom command for local development startup in GitHub Copilot environment.
+
+## Steps
 
 ```zsh
 yarn install
-yarn dev
+yarn start
 ```
 
-For docs only:
+Docs site only:
 
 ```zsh
 cd dev-docs
 yarn install
 yarn start
 ```
-

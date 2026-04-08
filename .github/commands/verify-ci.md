@@ -1,18 +1,19 @@
 # verify-ci
 
-Run the local checks that should match CI expectations.
+Custom command to run local checks closest to CI gates.
+
+## Steps
 
 ```zsh
-yarn lint
-yarn typecheck
-yarn test
+yarn test:typecheck
+yarn test:code
+yarn test:app --watch=false
 ```
 
-If you touch docs:
+If docs were changed:
 
 ```zsh
 cd dev-docs
-yarn lint
+yarn install
 yarn build
 ```
-

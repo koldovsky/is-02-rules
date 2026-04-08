@@ -1,9 +1,16 @@
 # do-not-touch
 
-Sensitive areas require explicit approval before edits:
+Sensitive paths require explicit approval before edits:
 
-- Build/release scripts under `scripts/`.
-- Firebase rules/config under `firebase-project/`.
-- CI workflows under `.github/workflows/`.
-- Any security-sensitive config or key handling.
+- `.github/workflows/`
+- `firebase-project/`
+- release/build automation under `scripts/`
+- secret management or environment configuration flows
 
+## How to verify
+
+- Run a diff scoped to sensitive paths and confirm no accidental edits.
+
+```zsh
+git --no-pager diff -- .github/workflows firebase-project scripts
+```
