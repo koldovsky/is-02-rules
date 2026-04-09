@@ -1,0 +1,54 @@
+---
+description: Architecture constraints for the project
+globs: packages/excalidraw/**
+alwaysApply: false
+---
+
+# Project Architecture
+
+## State Management
+
+- Custom state via `actionManager` — NOT Redux, Zustand, or MobX.
+- State updates: `actionManager.dispatch()` ONLY.
+- State type: `AppState` (`packages/excalidraw/types.ts`).
+
+```typescript
+// ✅ GOOD
+actionManager.dispatch({ type: "MY_ACTION", payload: data });
+
+// ❌ BAD — do not introduce alternate global stores
+// useStore.setState(...); // Zustand
+```
+
+## Rendering
+
+- Canvas 2D rendering — NOT React DOM for drawing.
+- Render pipeline: `Scene` → `renderScene()` → canvas context.
+- Do NOT use react-konva, Fabric.js, or PixiJS for the main drawing surface.
+
+## Dependencies
+
+- No new npm packages without explicit approval.
+
+## How to verify
+
+**State management**
+
+- Search the codebase for alternate global stores: `redux`, `zustand`, `mobx`, `jotai`, `recoil`, `valtio`, `useStore.setState` (outside tests or docs). New matches in app code likely violate the rule.
+- Confirm new state flows go through `actionManager.dispatch()` and that action types are registered where existing actions live; `AppState` shape changes should live in `packages/excalidraw/types.ts` (or follow the same module the project uses for `AppState`).
+
+**Rendering**
+
+- Search for forbidden drawing stacks on the main surface: `react-konva`, `fabric`, `pixi.js`, `@pixi/react`. Absence in production paths is expected.
+- For canvas work, trace updates through `Scene` / `renderScene()` and the existing canvas context usage rather than new React DOM layers for strokes, shapes, or the editor canvas.
+
+**Dependencies**
+
+- Compare `package.json` (and workspace manifests if monorepo) before/after the change: no new dependency entries without documented approval.
+- If a dependency was added, confirm it appears in the PR/description with explicit sign-off per team process.
+
+**Regression**
+
+- Run `npm test` (and any canvas- or action-related suites the team relies on) after architectural changes.
+- Manually smoke-test drawing, undo/redo, and tool switching if actions or render paths were touched.
+

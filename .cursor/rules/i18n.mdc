@@ -1,0 +1,35 @@
+---
+description: i18n — locale keys, t(), and Trans
+globs: packages/excalidraw/**
+alwaysApply: false
+---
+
+# Internationalization (i18n)
+
+## Source of truth
+
+- **English strings:** `packages/excalidraw/locales/en.json`. New user-visible copy belongs there as nested JSON keys.
+- **Key type:** `TranslationKeys` is derived from `en.json` in `packages/excalidraw/i18n.ts` — keys must exist there or TypeScript will fail.
+
+## Usage
+
+- **Plain text:** `import { t } from "<path>/i18n"` and `t("group.key")` (nested paths use dots).
+- **JSX / interpolation / inline markup:** `<Trans i18nKey="group.key" ... />` with props matching `{{name}}` and `<tag>` segments in the string (see `packages/excalidraw/components/Trans.tsx`).
+
+```tsx
+// ✅ GOOD
+t("labels.copy");
+<Trans i18nKey="hints.canvasPanning" />
+
+// ❌ BAD — user-facing hardcoded English
+<button>Copy to clipboard</button>
+```
+
+## Other locales
+
+- Non-English files under `locales/` are normally managed via **Crowdin**; see `packages/excalidraw/locales/README.md`. Do not hand-edit every language for routine key additions unless this fork’s process says otherwise.
+
+## How to verify
+
+- `t(...)` / `Trans` `i18nKey` typecheck; new strings appear under `locales/en.json`.
+- Grep touched UI for raw English sentences; prefer keys + `t` / `Trans`.
