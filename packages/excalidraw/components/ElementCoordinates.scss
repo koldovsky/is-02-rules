@@ -1,0 +1,15 @@
+.element-coordinates {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem;
+  font-size: 0.8125rem;
+  font-family: var(--font-family-monospace, monospace);
+
+  &--empty {
+    color: var(--color-gray-50);
+  }
+
+  &__item {
+    color: var(--color-on-surface);
+  }
+}
