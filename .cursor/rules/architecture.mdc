@@ -1,0 +1,26 @@
+---
+description: "Clean Architecture layer constraints — domain must never depend on Android or data layer"
+globs: "**/*.kt"
+alwaysApply: false
+---
+
+# Architecture: Clean Architecture Layers
+
+## Context
+This project follows Uncle Bob's Clean Architecture with three strict layers:
+Presentation → Domain ← Data. Dependencies point inward only.
+The domain layer has zero Android imports — it is pure Kotlin.
+
+## Rule
+- Domain layer (domain/) MUST NOT import anything from Android framework
+- Domain layer MUST NOT import from data/ package
+- Data layer implements interfaces defined in domain — never the reverse
+- Presentation layer communicates with domain ONLY through UseCases
+- NEVER call Repository implementation directly from ViewModel or Fragment
+- NEVER put business logic in Fragment or Activity
+- NEVER put network/database code in domain/
+
+## How to verify
+1. Search domain/ for "import android" — must return zero results
+2. Search domain/ for "import com.fernandocejas.sample.features.movies.data" — zero results
+3. Every ViewModel method must delegate to a UseCase, not a Repository

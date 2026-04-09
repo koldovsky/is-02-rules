@@ -1,0 +1,24 @@
+---
+description: "Dependency injection conventions using ServiceLocator pattern"
+globs: "**/*.kt"
+alwaysApply: false
+---
+
+# Dependency Injection
+
+## Context
+This project uses a simple ServiceLocator pattern (not Hilt/Dagger/Koin).
+DI is wired in AndroidApplication.kt. Do not introduce a DI framework.
+
+## Rule
+- NEVER add Hilt, Dagger, Koin, or any DI framework dependency
+- All dependencies are provided via ServiceLocator in AndroidApplication.kt
+- NEVER instantiate Repository or UseCase directly inside Fragment or ViewModel
+- ViewModels receive UseCases through the ServiceLocator, not via constructor injection
+- NEVER use lateinit var for injected dependencies — initialize in onCreate or init block
+- New features must register their dependencies in AndroidApplication.kt
+
+## How to verify
+1. Search build.gradle for "hilt", "dagger", "koin" — must return zero
+2. Search Fragment/Activity files for "= GetMovies()" or similar direct instantiation — zero
+3. All UseCase instances in ViewModels must come from application-level provider
