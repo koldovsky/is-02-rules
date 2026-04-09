@@ -1,0 +1,24 @@
+---
+description: "Code conventions for components and utilities"
+globs: packages/excalidraw/**, packages/*/src/**
+alwaysApply: false
+---
+# Code Conventions
+
+## Components
+
+- Functional components + hooks only; props type `{Name}Props`; named exports; colocated `Name.test.tsx`.
+
+## TypeScript
+
+- Strict; no `any` / `@ts-ignore`; prefer `type` for simple shapes; `import type { X }`.
+
+## Files
+
+- Utilities: `kebab-case.ts`; components: `PascalCase.tsx`.
+
+## How to verify
+
+- **Components:** no `extends Component` / `export default` in new `*.tsx`; props match `*Props`; test beside component when adding behavior.
+- **TypeScript:** `npm run build` or `tsc --noEmit`; scan diff for `any`, `@ts-ignore`, `@ts-expect-error`.
+- **Files:** new files follow kebab vs Pascal above.

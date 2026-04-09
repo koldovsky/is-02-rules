@@ -1,0 +1,31 @@
+---
+description: Vitest and React Testing Library conventions for tests
+globs: **/*.test.ts, **/*.test.tsx, **/*.spec.ts, **/*.spec.tsx
+alwaysApply: false
+---
+
+# Testing
+
+## Stack
+
+- **Vitest** — `describe` / `it` / `expect`; mocks via `vi` (`import { vi } from "vitest"`).
+- **React** — `@testing-library/react`; prefer `screen` and role/label queries; `data-testid` only when needed.
+
+## Conventions
+
+- Colocate files as `Name.test.ts` or `Name.test.tsx` next to the code under test (or the package’s existing `tests/` layout).
+- Match surrounding test style in that package (helpers, providers, setup files).
+
+```typescript
+// ✅ GOOD
+import { vi } from "vitest";
+vi.spyOn(module, "fn").mockReturnValue(1);
+
+// ❌ BAD — wrong runner in this repo
+jest.fn();
+```
+
+## How to verify
+
+- Run the repo test command (`yarn test` / `npm test` or a scoped Vitest run for the package you changed).
+- No new `jest.*` APIs unless the file is explicitly on Jest (should be rare here).

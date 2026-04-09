@@ -1,0 +1,40 @@
+---
+description: Monorepo import boundaries — @excalidraw packages vs relatives
+globs: packages/**, excalidraw-app/**
+alwaysApply: false
+---
+
+# Monorepo import boundaries
+
+## Cross-package imports
+
+- Use **path aliases** from root `tsconfig.json`: `@excalidraw/common`, `@excalidraw/element`, `@excalidraw/math`, `@excalidraw/utils` (and subpaths such as `@excalidraw/element/types`).
+- Do **not** import via repo filesystem strings (`packages/foo/src/...`).
+
+```typescript
+// ✅ GOOD
+import { CODES } from "@excalidraw/common";
+import type { Scene } from "@excalidraw/element";
+
+// ❌ BAD
+import { CODES } from "../../packages/common/src/keys";
+```
+
+## Inside `packages/excalidraw`
+
+- Prefer **relative** imports to other files in this package.
+- Do **not** import the **root** `@excalidraw/excalidraw` entry (the published barrel); ESLint blocks that for non-test files. Targeted subpaths (e.g. `@excalidraw/excalidraw/types`) exist in the codebase — use them only when they match nearby patterns; otherwise prefer a relative path into `packages/excalidraw`.
+
+## App and examples
+
+- **`excalidraw-app`** (and similar) may use `@excalidraw/excalidraw` and its subpaths as the public API.
+
+## Lower layers (`common`, `element`, `math`, `utils`)
+
+- Consume sibling packages only through **`@excalidraw/*`** public exports.
+- Avoid new **upward** relative imports into `packages/excalidraw` (or other apps) unless the team already uses an approved exception; extra coupling needs explicit review.
+
+## How to verify
+
+- `yarn lint` / `npm run lint` — respects `no-restricted-imports` and excalidraw overrides in `.eslintrc.json`.
+- Diff: no new `packages/...` import paths; inside `packages/excalidraw`, no new root `@excalidraw/excalidraw` imports (barrel).
