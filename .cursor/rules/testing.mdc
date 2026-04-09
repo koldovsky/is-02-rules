@@ -1,0 +1,26 @@
+---
+description: "Test conventions — unit tests with JUnit4 and MockK"
+globs: "**/*Test.kt"
+alwaysApply: false
+---
+
+# Testing Conventions
+
+## Context
+The project uses JUnit 4 and MockK. Tests follow AAA pattern.
+Domain layer is pure Kotlin so all UseCases are trivially testable without Android.
+
+## Rule
+- Test class name: ClassUnderTestTest (e.g. GetMoviesTest)
+- Every UseCase must have a corresponding unit test
+- Follow AAA: // given / // when / // then comments in every test
+- Use MockK for mocking — NEVER use Mockito
+- NEVER use Thread.sleep() — use coroutine test utilities
+- Test only one behavior per test method
+- Test method name pattern: `given X when Y then Z`
+- NEVER mock the class under test — only its dependencies
+
+## How to verify
+1. Search test files for "import org.mockito" — must be zero
+2. Search test files for "Thread.sleep" — must be zero
+3. Every test method must contain given/when/then comments

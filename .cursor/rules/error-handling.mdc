@@ -1,0 +1,25 @@
+---
+description: "Either and Failure pattern for explicit error handling"
+globs: "**/*.kt"
+alwaysApply: false
+---
+
+# Error Handling: Either and Failure
+
+## Context
+This project uses Either<Failure, T> instead of exceptions.
+Every operation that can fail must return Either — never throw.
+
+## Rule
+- ALL repository methods must return Either<Failure, T>
+- ALL use case run() methods must return Either<Failure, T>
+- NEVER use try/catch in domain layer — handle errors via Either
+- NEVER throw exceptions from UseCase or Repository
+- Failure types must be defined as objects or classes inside sealed class Failure
+- ViewModel handles Either via result.fold(::handleFailure, ::handleSuccess)
+- DO NOT add new exception types — extend Failure sealed class instead
+
+## How to verify
+1. Search domain/ for "throw " — must return zero results
+2. Search domain/ for "try {" — must return zero results
+3. Every repository interface method signature must contain Either<Failure, out Any>

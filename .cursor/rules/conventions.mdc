@@ -1,0 +1,27 @@
+---
+description: "Kotlin code conventions for this project"
+globs: "**/*.kt"
+alwaysApply: false
+---
+
+# Code Conventions
+
+## Context
+This project uses Kotlin with coroutines. Consistent style makes
+the codebase readable and prevents common Kotlin anti-patterns.
+
+## Rule
+- NEVER use !! (non-null assertion) — use safe calls, let, or elvis operator
+- NEVER use var when val is possible
+- NEVER use Java-style anonymous classes — use lambdas
+- Use named parameters when calling functions with 3+ arguments
+- Data classes for DTOs and domain entities — no manual equals/hashCode
+- Extension functions go in core/extension/ — not scattered across features
+- NEVER use raw Thread() — use coroutines
+- Class names: PascalCase. Functions and variables: camelCase
+- One class per file, filename matches class name
+
+## How to verify
+1. Search for "!!" in src — should be zero occurrences
+2. Search for "new Thread(" — should be zero occurrences
+3. Check core/extension/ contains all extension functions

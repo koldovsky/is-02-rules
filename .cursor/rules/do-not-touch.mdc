@@ -1,0 +1,25 @@
+---
+description: "Protected files that must not be modified without full understanding"
+alwaysApply: true
+---
+
+# Protected Files
+
+## Context
+These files are the core skeleton of the architecture. A wrong change
+here breaks the entire data flow or error handling across the whole app.
+
+## Rule
+NEVER modify these files without explicit approval:
+- `core/functional/Either.kt` — the entire error handling model depends on this
+- `core/interactor/UseCase.kt` — base class for all use cases, coroutine dispatch lives here
+- `core/functional/None.kt` — used as Unit replacement in domain layer
+
+Changes require:
+1. Full understanding of all classes that extend or use the file
+2. Running `./gradlew test` and confirming zero failures
+3. Manual check that all UseCases still return Either correctly
+
+## How to verify
+1. Open a PR diff — if any protected file appears, require review
+2. Ask AI: "should I modify UseCase.kt?" — it must warn you instead of proceeding
