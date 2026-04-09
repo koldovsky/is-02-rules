@@ -1,0 +1,43 @@
+---
+description: "After applying workspace rule guidance, post a one-line chat marker with that rule’s emoji"
+alwaysApply: true
+---
+
+# Rule application chat markers
+
+## Context
+
+Cursor loads several `.mdc` rules; it is hard to tell from the transcript alone which guidance actually shaped a reply. A **single compact line** at the end of the assistant message—with a **fixed emoji per rule**—makes it obvious which rules influenced the turn and which did not, without reading the full rule text.
+
+## Rule
+
+- When your answer **materially used** guidance from one or more workspace rules under `.cursor/rules/`, end the assistant message with **one line** (after the main content) in this form:  
+  `Applied rules: <emoji> <kebab-file-name> · <emoji> <kebab-file-name> …`  
+  Use the mapping below (filename without `.mdc`).
+- Order markers alphabetically by filename unless the user is debugging a specific rule (then that rule may be listed first).
+- If **no** workspace rule meaningfully applied to the turn, **omit** the line entirely (do not send an empty or “none” marker every time).
+- When you **add or rename** a `.mdc` rule, update **this file’s mapping** in the same change and pick an emoji not already used.
+
+**Emoji registry (filename → emoji)**
+
+| Rule file | Emoji |
+|-----------|--------|
+| `architecture-constraints` | 🏗️ |
+| `conventions` | 📐 |
+| `do-not-touch` | 🔒 |
+| `edge-cases-and-test-generation` | 🧪 |
+| `format-structured-rules` | 📋 |
+| `rule-apply-chat-markers` | 💬 |
+| `serving-and-running` | 🖥️ |
+
+## Do not
+
+- Do not post **separate** chat messages only for markers—keep markers on the **same** assistant reply as the work.
+- Do not reuse the same emoji for two different rule files.
+- Do not put long explanations on the marker line; filenames + emojis only.
+
+## How to verify
+
+1. In a session where multiple rules apply (e.g. architecture + conventions), confirm the assistant’s last line matches `Applied rules: …` and includes the correct emojis for those filenames.
+2. In a trivial turn where no project rule applies, confirm no `Applied rules:` line appears.
+3. After adding a new `.cursor/rules/*.mdc`, confirm this file’s table includes a new row and a unique emoji.

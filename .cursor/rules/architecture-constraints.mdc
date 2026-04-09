@@ -1,0 +1,37 @@
+---
+description: "Architecture constraints for the project"
+globs: packages/**/*.ts, packages/**/*.tsx
+alwaysApply: false
+---
+
+# Project architecture
+
+## Context
+
+The editor relies on a single action-driven state model and a canvas-based render pipeline. Switching to common stacks (Redux, extra canvas libraries) or bypassing dispatch breaks invariants and makes reviews unreliable.
+
+## Rule
+
+**State management**
+
+- Use custom state via `actionManager` — not Redux, Zustand, MobX, or similar.
+- Apply state updates only through `actionManager.dispatch()`.
+- Treat state shape as `AppState` (see `src/types.ts`).
+
+**Rendering**
+
+- Use Canvas 2D for drawing — not React DOM for the canvas surface.
+- Follow the pipeline: Scene → `renderScene()` → canvas context.
+
+**Dependencies**
+
+- Do not add new npm packages without explicit approval.
+
+## Do not
+
+- Do not use react-konva, fabric.js, or pixi.js for canvas rendering.
+
+## How to verify
+
+1. In changed files under `packages/`, confirm no new imports of `redux`, `zustand`, `mobx`, `react-konva`, `fabric`, or `pixi` unless explicitly approved.
+2. Confirm state changes use `actionManager.dispatch()` rather than ad-hoc stores.

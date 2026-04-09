@@ -1,0 +1,36 @@
+---
+description: "React and TypeScript conventions for components and types"
+globs: **/*.ts,**/*tsx
+alwaysApply: false
+---
+
+# Code conventions
+
+## Context
+
+Shared component and TypeScript patterns keep the UI predictable and make refactors easy to search and review. Apply these conventions to new and edited `.ts` / `.tsx` files.
+
+## Rule
+
+**Components**
+
+- Use functional components and hooks only (no class components).
+- Name props `{ComponentName}Props`.
+- Use named exports only (no default exports).
+- Colocate tests as `ComponentName.test.tsx`.
+
+**TypeScript**
+
+- Honor strict mode: avoid `any` and `@ts-ignore`.
+- Prefer `type` over `interface` for simple types.
+- Use `import type { X } from "..."` for type-only imports.
+
+## Do not
+
+- Do not add default exports for components.
+- Do not silence errors with `any` or blanket `@ts-ignore`.
+
+## How to verify
+
+1. Run `yarn test:typecheck` and `yarn fix` (per AGENTS.md).
+2. Review the diff for `export default`, `any`, and `@ts-ignore` in new or touched code.
