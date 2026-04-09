@@ -1,0 +1,30 @@
+---
+description: "Standard shape for .cursor/rules (Context, Rule, How to verify)"
+globs: .cursor/rules/**/*.mdc
+alwaysApply: false
+---
+
+# Format structured rules
+
+## Context
+
+Cursor rules are easier for agents and humans to scan when every file shares the same section order. Mixed layouts hide requirements and make the *generate-structured-rule* workflow inconsistent. This rule applies whenever you add a rule or refactor an existing one under `.cursor/rules/`.
+
+## Rule
+
+- After YAML frontmatter, use exactly: `# Title`, then `## Context`, `## Rule`, `## How to verify` (in that order).
+- **Context** explains why the rule exists, what problem it solves, and when it applies. Do not paste the full bullet list here.
+- **Rule** lists imperative, testable bullets. Use **Do not** / **Avoid** bullets under **Rule** (or a short **Do not** block) as negative prompts when ambiguity causes bad edits.
+- **How to verify** uses a **numbered list** (`1.` … `2.` …): each step is one concrete check — commands (`yarn test:typecheck`, `yarn fix`), paths, PowerShell `Select-String`, or review questions.
+- Keep each rule focused; if body text would exceed ~50 lines, split into another `.mdc` file.
+
+## Do not
+
+- Do not omit **How to verify** or replace it with vague phrases like “use best judgment.”
+- Do not use bullet lists (`-`) in **How to verify** — use a numbered list (`1.` … `2.` …) with one action per step.
+- Do not change `alwaysApply` / `globs` scope casually when only rewording content—update frontmatter only when scope really changes.
+
+## How to verify
+
+1. Open the `.mdc` file and confirm the three section headings exist and appear after the `#` title.
+2. From the repo root in **PowerShell** (Windows 11), run: `Get-ChildItem .cursor\rules -Filter *.mdc -Recurse | Select-String -Pattern '^## (Context|Rule|How to verify)'` — each `.mdc` should list matches for all three headings (one line per heading per file).

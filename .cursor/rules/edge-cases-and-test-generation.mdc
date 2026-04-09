@@ -1,0 +1,29 @@
+---
+description: "Surface edge cases, ask in chat until scenarios are clear, then generate tests"
+alwaysApply: false
+---
+# Edge cases and test generation
+
+## Context
+
+Feature work that only covers the “happy path” regresses quickly: empty states, boundary values, error handling, and integration quirks are where bugs hide. In this monorepo, automated tests are part of the workflow (see **AGENTS.md**). Assistants should treat **scenario completeness** as a gate: explore likely edge cases, use chat to resolve anything uncertain or product-specific, then encode the agreed picture in tests—rather than guessing silently or stopping after one obvious case.
+
+## Rule
+
+- **Explore before closing:** Search the codebase and relevant APIs for how similar behavior handles errors, empty input, limits, async timing, and user-visible messaging. Note gaps that the current task might need to handle.
+- **Ask when needed:** If product rules, permissions, or UX for an edge case are unclear, **ask targeted questions in chat** (bullet list of scenarios or yes/no checks). Do not invent business rules to avoid asking.
+- **Align on coverage:** Prefer an explicit “these scenarios are in scope” moment—either the user lists them, confirms your list, or explicitly defers or excludes cases.
+- **Then test:** After scenarios for the change are settled (or explicitly scoped), **add or update automated tests** that reflect those cases—happy path, important negatives, and boundaries discussed.
+- Match existing test stack and locations in the repo (e.g. Vitest, colocated tests, snapshot policy per project scripts).
+
+## Do not
+
+- Do not mark work complete while known ambiguous scenarios remain unasked or unstated when they materially affect behavior.
+- Do not generate large suites of speculative tests for scenarios the user has not agreed to support.
+- Do not skip running or mentioning the appropriate test command after substantive test additions (see **How to verify**).
+
+## How to verify
+
+1. Read the chat thread: edge cases were considered; unclear points were asked or the user waived them explicitly.
+2. Inspect the diff: new or changed tests correspond to the agreed scenarios (names, cases, or assertions map to what was discussed).
+3. From the repository root, run the test suite or typecheck as appropriate for the change (e.g. `yarn test:update` and/or `yarn test:typecheck` per **AGENTS.md**); ensure the run succeeds or remaining failures are explained.

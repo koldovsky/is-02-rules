@@ -1,0 +1,32 @@
+---
+description: "Protected files that should not be modified"
+alwaysApply: true
+---
+
+# Protected files
+
+## Context
+
+These paths anchor rendering, file format compatibility, the action dispatch system, and core shared types. Casual edits can break saved drawings, undo behavior, or the whole editor surface. Changes need explicit approval and full regression coverage. Assistants must not infer approval from vague or related requests (for example a task that mentions “restore” does **not** authorize editing `restore.ts` unless the user clearly approves changing that file). BEFORE making ANY changes to files listed below or related to them, wait for user approval.
+
+## Rule
+
+- **Ask for explicit approval first:** Before modifying any protected path below, **stop and ask the user** to confirm they want that **specific file** edited. Do not proceed with the edit until they approve. A task that names a feature or area is **not** the same as approving a protected file change.
+- Do not modify these paths without that explicit approval (legacy `src/…` names refer to the same files under `packages/excalidraw/` in this monorepo):
+  - `src/core/renderer.ts` → `packages/excalidraw/scene/Renderer.ts`
+  - `src/data/restore.ts` → `packages/excalidraw/data/restore.ts`
+  - `src/actions/manager.ts` → `packages/excalidraw/actions/manager.tsx`
+  - `src/types.ts` → `packages/excalidraw/types.ts`
+- Before any approved change, map dependencies across the codebase.
+- After any approved change, run the full test suite before merging.
+
+## Do not
+
+- Do not refactor or “cleanup” these files while doing unrelated work.
+- Do not skip the approval question to save time or because the task seems to “obviously” require touching a protected file.
+
+## How to verify
+
+1. Inspect the change list: those paths must be absent from diffs unless the task explicitly targets them **and** the user has confirmed editing them.
+2. After allowed edits, run `yarn test:update` (per AGENTS.md).
+3. For assistant turns: confirm the assistant asked for approval before any diff touching a protected path (unless the user’s message already clearly approves editing that exact file).

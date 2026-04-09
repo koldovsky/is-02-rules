@@ -1,0 +1,33 @@
+---
+description: "How to install dependencies, run the dev server, and related start scripts"
+alwaysApply: true
+---
+
+# Serving and running the project
+
+## Context
+
+This monorepo expects **Yarn Classic** and a supported **Node** version. Running commands from the wrong directory, or using another package manager, leads to missing workspaces, wrong ports, or stale package builds. The main web app lives under `excalidraw-app/` and is started via the root `package.json` scripts.
+
+## Rule
+
+- Work from the **repository root** unless a script explicitly uses `yarn --cwd <path>`.
+- Use **Yarn** (`packageManager` in root `package.json`); run **`yarn install`** before first run or after dependency changes.
+- Meet the **Node** version in root `package.json` `engines` (currently `>=18.0.0`).
+- **Development app (Vite):** run `yarn start` from the root — it delegates to `excalidraw-app` (`vite`).
+- **Production-like local serve:** use `yarn start:production` from the root when you need that workflow (see script in root `package.json`).
+- **Script-in-browser example:** use `yarn start:example` when you need the `examples/with-script-in-browser` flow (it runs `build:packages` first).
+- Prefer **documented scripts** in root `package.json` over inventing `npx vite` / ad-hoc paths.
+
+## Do not
+
+- Do not assume **`npm`** or **`pnpm`** for this repo unless the task explicitly says otherwise.
+- Do not run **`yarn start`** only inside `excalidraw-app` without checking whether the root script is the supported entry (root `yarn start` is the standard path).
+- Do not guess **URLs or ports** — read the terminal output from Vite (or check `excalidraw-app` Vite config) for the actual dev URL.
+
+## How to verify
+
+1. From the repo root: `node -v` satisfies `engines.node` in `package.json`; `yarn -v` is present.
+2. Confirm scripts: **PowerShell** `Select-String -Path package.json -Pattern '"start"'` (and review neighboring `scripts` in that file).
+3. After `yarn install`, run `yarn start` from the root and confirm the process starts without workspace errors; use the URL printed in the terminal (not a memorized port).
+4. Cross-check **AGENTS.md** for test commands (`yarn test:typecheck`, `yarn test:update`) that complement local runs.
