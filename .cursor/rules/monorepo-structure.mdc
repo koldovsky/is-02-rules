@@ -1,0 +1,23 @@
+---
+description: Monorepo package organization and cross-package dependencies
+globs: "packages/**/*.{ts,tsx,js,json}"
+alwaysApply: false
+---
+
+# Monorepo Structure
+
+- **Packages:** The monorepo contains: `common`, `element`, `excalidraw`, `math`, `utils`.
+- **Dependency flow:**
+  - `math` → no internal dependencies
+  - `common` → may use `math`
+  - `element` → uses `common`, `math`
+  - `excalidraw` → uses all other packages
+- **Import style:** Always use package imports (`@excalidraw/common`) rather than relative imports across packages.
+- **Build order:** Build dependencies first: `build:common` → `build:math` → `build:element` → `build:excalidraw`.
+- **No circular deps:** Never create circular dependencies between packages.
+
+## How to verify
+
+- Run `yarn build:packages` and confirm all packages build successfully.
+- Check that cross-package imports use `@excalidraw/<package>` format, not `../` relative paths.
+- Verify no new circular dependencies with `yarn test:code` (eslint import rules).

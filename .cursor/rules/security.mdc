@@ -1,0 +1,21 @@
+---
+description: Security guidelines for code and dependencies
+globs: "**/*.{ts,tsx,js}"
+alwaysApply: false
+---
+
+# Security
+
+- **XSS prevention:** Never use `dangerouslySetInnerHTML` without sanitization; use DOMPurify if HTML rendering is needed.
+- **User input:** Always sanitize user input before displaying; validate on both client and server (where applicable).
+- **Dependencies:** Run `yarn audit` regularly; do not add dependencies with known vulnerabilities.
+- **Eval:** Never use `eval()`, `new Function()`, or `setTimeout`/`setInterval` with string arguments.
+- **URLs:** Validate external URLs before navigation; use `URL` constructor with try/catch.
+- **Crypto:** For end-to-end encryption features, use Web Crypto API; never roll your own crypto.
+- **Collaboration:** Verify room IDs and socket messages; don't trust peer data without validation.
+
+## How to verify
+
+- Run `yarn audit` and confirm no high/critical vulnerabilities.
+- Search codebase for `dangerouslySetInnerHTML`, `eval`, `new Function` and verify each usage is safe.
+- Check that all user input fields have proper validation before processing.

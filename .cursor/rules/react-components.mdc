@@ -1,0 +1,21 @@
+---
+description: React component patterns and hooks usage
+globs: "**/*.tsx"
+alwaysApply: false
+---
+
+# React Components
+
+- **Functional components:** All components must be functional; no class components.
+- **Hooks rules:** Follow Rules of Hooks — only call hooks at top level, only from React functions.
+- **Memoization:** Use `React.memo()` for pure components that receive complex props; use `useMemo()` for expensive calculations.
+- **Callbacks:** Use `useCallback()` for handlers passed to child components to prevent unnecessary re-renders.
+- **Props interface:** Always define explicit `Props` interface; no inline type definitions in function parameters.
+- **Event handlers:** Prefix with `handle` (e.g., `handleClick`), pass as arrow functions in JSX only when necessary.
+- **Jotai:** Use atoms from `app-jotai.ts` for global state; prefer local state for component-only data.
+
+## How to verify
+
+- Run `yarn test:code` and confirm no eslint React hooks violations.
+- Check that all components have explicit Props interfaces defined.
+- Verify hooks are not called conditionally or inside loops.

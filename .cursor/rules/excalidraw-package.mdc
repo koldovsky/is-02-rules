@@ -1,0 +1,20 @@
+---
+description: Main excalidraw package specific patterns and canvas handling
+globs: "packages/excalidraw/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Excalidraw Package
+
+- **Canvas handling:** Always use utility functions from `packages/excalidraw/tests/helpers/` for canvas operations in tests.
+- **Rendering:** Use the scene's render loop; avoid direct canvas manipulation outside the scene controller.
+- **Elements:** All element mutations should go through `mutateElement()` or `newElementWith()` to ensure change detection.
+- **State management:** Use Jotai atoms defined in `app-jotai.ts` for global state; local state with React hooks.
+- **Event handlers:** Debounce expensive handlers; prefer throttling for continuous events like dragging.
+- **History:** Any user action that changes elements must be wrapped in `history.record()` for undo/redo support.
+
+## How to verify
+
+- Run `yarn test:app packages/excalidraw` to verify all package tests pass.
+- Check that canvas tests use existing helper patterns from `tests/helpers/`.
+- Verify element mutations use proper utility functions, not direct property assignment.

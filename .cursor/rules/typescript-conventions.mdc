@@ -1,0 +1,20 @@
+---
+description: TypeScript patterns, types, and strict mode compliance
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# TypeScript Conventions
+
+- **Strict mode:** Project uses strict TypeScript settings. Avoid `any` unless absolutely necessary.
+- **Type exports:** Prefer explicit type exports (`export type { Foo }`) over value exports when only types are needed.
+- **Interfaces vs Types:** Use `interface` for object shapes that may be extended; use `type` for unions, tuples, and mapped types.
+- **Generics:** Explicit generic parameters over `any` for reusable components/functions.
+- **Null checks:** Always handle `null`/`undefined` explicitly; use optional chaining (`?.`) and nullish coalescing (`??`).
+- **Enums:** Prefer string literal unions over numeric enums for better type safety and debugging.
+
+## How to verify
+
+- Run `yarn test:typecheck` and confirm no TypeScript errors.
+- Check that new code has no implicit `any` types (enable `@typescript-eslint/no-explicit-any` if configured).
+- Verify that all function parameters and return types are explicitly typed in public APIs.
