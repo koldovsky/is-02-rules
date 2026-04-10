@@ -1,0 +1,23 @@
+---
+description: "Use newElement* factories to create elements — apply when constructing new Excalidraw elements"
+globs: "packages/{element,excalidraw}/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Element Factory
+
+## Context
+
+`ExcalidrawElement` objects require several auto-generated fields (`id`, `seed`, `version`, `versionNonce`, `updated`, `index`) that must be set consistently. Hand-constructing element objects risks missing or mistyping these fields, which breaks collaboration, history, and fractional indexing.
+
+## Rule
+
+- Always use the factory functions from `packages/element/src/newElement.ts` to create new elements: `newElement`, `newTextElement`, `newLinearElement`, `newImageElement`, `newArrowElement`, etc.
+- NEVER construct a raw element object literal with `{ type: "rectangle", id: ..., ... }` outside of the factory functions themselves or test fixtures
+- Use `randomId()` from `@excalidraw/common` if a unique ID is needed standalone — do NOT use `Math.random()`, `crypto.randomUUID()`, or any other ad-hoc ID generator
+- Do NOT manually set `version`, `versionNonce`, or `updated` — these are managed by `mutateElement` and the factories
+
+## How to verify
+
+1. Search new code for object literals that contain both `type:` and `id:` fields — each should be inside a factory function or a clearly labelled test fixture
+2. Confirm no direct calls to `Math.random()` or `crypto.randomUUID()` appear in element-creation paths

@@ -1,0 +1,24 @@
+---
+description: "Use mutateElement API to modify elements — apply when editing element state"
+globs: "packages/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Mutate Element
+
+## Context
+
+`ExcalidrawElement` objects are typed as `Readonly<...>`. Directly assigning to their properties bypasses version tracking, skips collaboration reconciliation, and does not invalidate the shape cache — leading to stale renders and lost remote updates.
+
+## Rule
+
+- NEVER directly assign to an element's properties (e.g. `element.x = 10` is forbidden)
+- Use `mutateElement(element, elementsMap, updates)` from `@excalidraw/element` for in-place mutations that need to trigger side-effects (version bump, shape cache invalidation)
+- Use `newElementWith(element, updates)` when you need an immutable derived copy (e.g. in reducers or history snapshots)
+- Use `scene.mutateElement(element, updates)` when working inside the main `excalidraw` package and a `Scene` instance is available
+- AVOID casting an element to `Mutable<...>` outside of `mutateElement.ts` itself
+
+## How to verify
+
+1. Search the changed code for direct property assignments on element variables (`element\.\w+ =`) — every hit is a violation
+2. Confirm that any mutation goes through `mutateElement`, `newElementWith`, or `scene.mutateElement`

@@ -1,0 +1,32 @@
+---
+description: "Enforce dependency direction in the monorepo — apply when editing low-level packages"
+globs: "packages/{common,element,math,utils}/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Package Boundaries
+
+## Context
+
+The monorepo has a strict dependency hierarchy to prevent circular dependencies and keep low-level packages lean. The allowed import direction is:
+
+```
+math  ←  element  ←  excalidraw
+common  →  (any)
+utils   →  (any)
+```
+
+Importing `@excalidraw/excalidraw` at runtime from `common`, `element`, `math`, or `utils` inverts this direction and will cause circular dependency errors at build time.
+
+## Rule
+
+- NEVER add a runtime import from `@excalidraw/excalidraw` inside `packages/common`, `packages/element`, `packages/math`, or `packages/utils`
+- `import type` from `@excalidraw/excalidraw` is allowed — TypeScript erases it at compile time
+- If you need logic that lives in a higher-level package, inline it or accept it as a parameter (dependency injection)
+- `packages/element` may import from `packages/math` and `packages/common`, but NOT from `packages/excalidraw`
+- `packages/math` may NOT import from any other `@excalidraw/*` package
+
+## How to verify
+
+1. Search the edited file for `from "@excalidraw/excalidraw"` — every match must be preceded by `import type`
+2. Run `yarn lint` and confirm no `no-restricted-imports` or circular dependency errors appear
