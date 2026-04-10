@@ -1,0 +1,24 @@
+---
+description: "Use @excalidraw/math for geometry — apply when writing geometric or coordinate logic"
+globs: "packages/{element,excalidraw}/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Math Package
+
+## Context
+
+`packages/math` is the canonical home for all geometric primitives (points, vectors, segments, curves, angles, etc.). Reimplementing these inline leads to subtle precision differences, inconsistent coordinate conventions, and duplicated bugs across the codebase.
+
+## Rule
+
+- Import geometric utilities from `@excalidraw/math` before writing any custom geometry: check `packages/math/src/index.ts` for available exports
+- Use `point(x, y)` / `pointFrom(x, y)` to construct points — NEVER use raw `[x, y]` tuples where a typed `LocalPoint` or `GlobalPoint` is expected
+- Use the `angle*`, `vector*`, `segment*`, `curve*`, and `rectangle*` helpers for transformations, intersections, and distance calculations
+- AVOID reimplementing trigonometry (sin/cos rotation, dot products, cross products) inline when an equivalent already exists in `@excalidraw/math`
+- New pure geometric utilities belong in `packages/math`, not in `packages/element` or `packages/excalidraw`
+
+## How to verify
+
+1. Search the changed file for inline math patterns (`Math.atan2`, `Math.sqrt`, manual cross-product loops) and confirm each either has no equivalent in `@excalidraw/math` or is already delegating to it
+2. Check that new point values are typed as `LocalPoint` or `GlobalPoint`, not `[number, number]`

@@ -1,0 +1,23 @@
+---
+description: "Always use import type for type-only imports — apply across all TypeScript files"
+globs: "packages/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Import Type
+
+## Context
+
+The project enforces `@typescript-eslint/consistent-type-imports` at the `error` level. Using a plain `import` for something that is only referenced as a type causes lint failures in CI and can affect bundle size when tree-shaking is imperfect.
+
+## Rule
+
+- Use `import type { Foo }` or inline `type` modifier (`import { value, type Foo }`) whenever `Foo` is only used as a TypeScript type or interface — not as a value at runtime
+- Both styles are acceptable: a fully separate `import type { Foo }` block, or an inline `type` modifier within a mixed import (`import { someValue, type SomeType }`)
+- When a symbol is used both as a type and as a value (e.g. an enum or a class), a plain `import` is correct — no `type` keyword needed
+- NEVER use `// @ts-ignore` or `// eslint-disable` to suppress type-import warnings instead of fixing the import style
+
+## How to verify
+
+1. Run `yarn lint` — zero `@typescript-eslint/consistent-type-imports` errors should appear in modified files
+2. Search new imports for cross-package type references (e.g. `from "@excalidraw/..."`) and confirm every type-only one uses `import type`

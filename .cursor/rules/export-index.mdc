@@ -1,0 +1,23 @@
+---
+description: "Re-export new public functions from index.ts — apply when adding exports to element package"
+globs: "packages/element/src/**/*.ts"
+alwaysApply: false
+---
+
+# Export Index
+
+## Context
+
+`packages/element/src/index.ts` is the public API surface of the `@excalidraw/element` package. Functions added to internal files but not re-exported from `index.ts` are invisible to consumers and will silently fail to resolve when imported via the package name.
+
+## Rule
+
+- After every edit to a file in `packages/element/src/`, check whether you added any new `export` function or constant
+- If yes — open `packages/element/src/index.ts` and add: `export { myNewFunction } from "./myFile"`
+- NEVER finish without updating `index.ts` when a new export was added
+- This applies even when the prompt makes no mention of `index.ts`
+
+## How to verify
+
+1. Open `packages/element/src/index.ts` and confirm the new symbol appears as a re-export
+2. If `index.ts` was not edited, stop and add the re-export before finishing
