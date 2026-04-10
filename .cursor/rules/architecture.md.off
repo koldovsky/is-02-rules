@@ -1,0 +1,36 @@
+---
+description: Architecture constraints for monorepo code changes
+globs:
+  - "packages/**/*"
+  - "excalidraw-app/**/*"
+alwaysApply: false
+---
+
+# Architecture Rule
+
+## Intent
+Keep implementation aligned with existing package boundaries and runtime architecture.
+
+## Package boundaries
+- Application/runtime code must live in `packages/*` or `excalidraw-app/*`.
+- Do not add product code at repository root.
+- Cross-package imports must use public exports; avoid deep private-path imports.
+- Shared logic belongs in shared modules, not duplicated across package folders.
+
+## State and data flow
+- Preserve existing state-management approach used by the touched module.
+- Keep state transitions explicit and centralized; avoid hidden side effects in view components.
+- New global state requires explicit approval; prefer local/module state first.
+
+## Rendering and UI boundaries
+- Keep rendering logic in UI layer and business logic in module/service layer.
+- Do not mix drawing/render pipeline code with unrelated UI concerns.
+- Reuse existing component patterns in the target package before introducing new abstractions.
+
+## Dependencies and module design
+- No new dependencies without explicit approval.
+- Prefer extending existing utilities over introducing parallel helper systems.
+- Keep module APIs small and explicit; export only what consumers need.
+
+## Validation
+- When generating code, include this exact chat message: `USING AGENTS.md in current folder`.

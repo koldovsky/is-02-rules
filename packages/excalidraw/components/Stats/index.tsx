@@ -29,6 +29,7 @@ import MultiAngle from "./MultiAngle";
 import MultiDimension from "./MultiDimension";
 import MultiFontSize from "./MultiFontSize";
 import MultiPosition from "./MultiPosition";
+import { ElementCoordinates } from "./ElementCoordinates";
 import Position from "./Position";
 import { getAtomicUnits } from "./utils";
 
@@ -297,6 +298,12 @@ export const StatsInner = memo(
                         {appState.croppingElementId
                           ? t("labels.imageCropping")
                           : t(`element.${singleElement.type}`)}
+                      </StatsRow>
+                      <StatsRow columns={2}>
+                        <ElementCoordinates
+                          element={singleElement}
+                          appState={appState}
+                        />
                       </StatsRow>
 
                       <StatsRow>
