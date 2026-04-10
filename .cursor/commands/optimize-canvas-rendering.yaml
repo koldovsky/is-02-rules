@@ -1,0 +1,24 @@
+---
+name: "Optimize Canvas Rendering"
+prompt: |
+  Analyze canvas and rendering code for performance issues.
+  
+  Check for:
+  1. Unnecessary re-renders or canvas redraws
+  2. Missing requestAnimationFrame or batch operations
+  3. Event handlers without debounce/throttle (scroll, resize)
+  4. Layout thrashing (read then write)
+  5. Cache invalidation issues
+  
+  Provide:
+  - Performance bottlenecks identified
+  - DevTools profiling tips for this code
+  - Specific optimizations with code examples
+  - Expected frame rate improvements
+  
+  Also suggest:
+  - Memory usage reduction opportunities
+  - Canvas context caching improvements
+  - Batch operation possibilities
+description: "Identify and fix canvas rendering performance issues"
+---
