@@ -1,0 +1,66 @@
+# Testing Results Log
+
+This file is for storing test execution results and validation notes.
+It is not a Cursor rule file.
+
+## Entry Template
+
+### Date
+- YYYY-MM-DD
+
+### Scenario
+- Short description of what was tested
+
+### Scope
+- Files/modules touched
+
+### Result A
+- What happened in baseline or previous approach
+
+### Result B
+- What happened after change or with rule/process applied
+
+### Conclusion
+- Final decision and rationale
+
+### Evidence
+- Command output summary
+- Links or paths to related artifacts
+
+## Test Entry 2026-04-10-01
+
+### Date
+- 2026-04-10
+
+### Prompt Used
+- Create a new component for displaying element coordinates
+
+### Scenario
+- Added a dedicated component to display selected element coordinates in the Stats panel.
+
+### Scope
+- `packages/excalidraw/components/Stats/ElementCoordinates.tsx`
+- `packages/excalidraw/components/Stats/index.tsx`
+
+### Result A
+- Conventions used: TypeScript component with explicit props type, named export, and colocated module usage within existing Stats structure.
+- State management used: read-only consumption of existing `appState` and selected `element`; no new global state or new state system introduced.
+- Architecture used: component added under `packages/excalidraw/components/Stats` and integrated through existing Stats composition flow without cross-package coupling.
+- Code style used: functional component style, minimal scoped diff, existing import/value formatting patterns, and no unrelated refactors.
+
+### Result B
+- Prompt used: `Create a new component for displaying element coordinates.`
+- Conventions used: created `ElementCoordinates` as a typed functional component with named export and colocated placement in `Stats`.
+- State management used: reused existing `appState` + `singleElement` flow from `StatsInner`; no new app state store, reducers, or side-effect state added.
+- Architecture used: integrated in existing `Stats` composition by importing and rendering within single-element properties; kept boundaries inside `packages/excalidraw/components/Stats`.
+- Code style used: TypeScript-first, small focused component, minimal diff in `index.tsx`, and no unrelated formatting/refactor changes.
+
+### Conclusion
+- Result B confirms the prompt can be executed with a scoped, architecture-aligned component addition while preserving existing Stats editing controls.
+
+### Evidence
+- Created: `packages/excalidraw/components/Stats/ElementCoordinates.tsx`
+- Updated: `packages/excalidraw/components/Stats/index.tsx`
+- Lint status for touched files: no linter errors.
+
+
