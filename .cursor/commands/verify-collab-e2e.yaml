@@ -1,0 +1,19 @@
+---
+name: "Verify Collab & E2E"
+prompt: |
+  Analyze the files provided for collaborative feature implementation and end-to-end encryption.
+  
+  Check for:
+  1. Proper state management with unique IDs and timestamps
+  2. Encryption of sensitive data before transmission
+  3. Error handling for network failures
+  4. Undo/redo history tracking
+  5. Conflict resolution logic for concurrent edits
+  
+  Provide:
+  - Issues found with severity (critical/warning)
+  - Specific line numbers with problematic code
+  - Suggestions for fixes
+  - Risk assessment for production
+description: "Validate collaborative features and E2E encryption implementation"
+---
