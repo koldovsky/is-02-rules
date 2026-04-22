@@ -1,0 +1,34 @@
+---
+description: "Code conventions for components and utilities"
+globs: packages/**/*.ts, packages/**/*.tsx, excalidraw-app/**/*.ts, excalidraw-app/**/*.tsx
+alwaysApply: false
+---
+
+# Code Conventions
+
+## Components
+
+- Functional components + hooks ONLY (no class components)
+- Props interface: `{ComponentName}Props`
+- Named exports only (no default exports)
+- Colocated tests: `ComponentName.test.tsx`
+
+## TypeScript
+
+- Strict mode — no `any`, no `@ts-ignore`
+- Prefer `type` over `interface` for simple types
+- Import types: `import type { X } from "..."`
+
+## Files
+
+- kebab-case for files: `element-utils.ts`
+- PascalCase for components: `LayerUI.tsx`
+
+## How to verify
+
+- Typecheck: `yarn test:typecheck` — no errors, no `any` leaks
+- Lint: `yarn test:code` — ESLint strict rules must pass
+- No `any` / `@ts-ignore` in changed files: `rg -n "\bany\b|@ts-ignore" <changed files>` returns no new hits
+- No default exports in components: `rg -n "^export default" packages/excalidraw/components` — no new matches
+- Class components: `rg -n "extends React\\.Component|extends Component" packages excalidraw-app` must be empty
+- Type-only imports: `rg -n "^import \\{.*\\btype\\b" <changed files>` → prefer `import type { X } from "..."`

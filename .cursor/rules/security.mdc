@@ -1,0 +1,39 @@
+---
+description: "Baseline security rules for the project"
+alwaysApply: true
+---
+
+# Security
+
+## Never
+
+- No `eval`, no `new Function(...)`, no `setTimeout`/`setInterval` with a string arg
+- No `element.innerHTML =` with untrusted data — use `textContent` or React children
+- No `dangerouslySetInnerHTML` unless the value is sanitized and reviewed
+- No secrets, tokens, API keys, or `.env` values committed to the repo
+- No `http://` URLs for user navigation — use `https://`
+
+## Hyperlinks / External URLs
+
+- Validate and normalize user-provided URLs before opening
+- `<a>` to external targets must use `rel="noopener noreferrer"` with `target="_blank"`
+- Block `javascript:` and `data:` URLs in user input
+
+## Data Handling
+
+- Never log full user documents, auth tokens, or PII
+- Redact before logging: `{ token: "<redacted>" }`
+- Treat imported `.excalidraw` files as untrusted — validate via `data/restore.ts`
+
+## Dependencies
+
+- No new npm packages without approval (see `architecture.mdc`)
+- When adding a dep, check for known advisories (`yarn npm audit` equivalent) before PR
+
+## How to verify
+
+- Dangerous sinks: `rg -n "\\beval\\(|new Function\\(|dangerouslySetInnerHTML|\\.innerHTML\\s*=" packages excalidraw-app` — review every hit
+- Unsafe URL schemes in user input paths: `rg -n "javascript:|data:" packages excalidraw-app` — must be explicitly sanitized or blocked
+- External links safety: `rg -n "target=\"_blank\"" packages excalidraw-app` — every hit must also have `rel="noopener noreferrer"`
+- Secrets: `rg -n "API_KEY|SECRET|BEGIN PRIVATE KEY|password\\s*=" .` returns no real values; `.env*` is gitignored
+- Deps: `git diff -- package.json '**/package.json'` shows no unapproved additions
