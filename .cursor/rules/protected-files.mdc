@@ -1,0 +1,36 @@
+---
+description: "Protected files that should not be modified"
+alwaysApply: true
+---
+
+# Protected Files
+
+NEVER modify these files without explicit approval:
+
+- `packages/excalidraw/renderer/staticScene.ts` — static render pipeline
+- `packages/excalidraw/renderer/interactiveScene.ts` — interactive render pipeline
+- `packages/excalidraw/data/restore.ts` — file format compatibility
+- `packages/excalidraw/actions/manager.tsx` — action dispatch system
+- `packages/excalidraw/types.ts` — core type definitions
+
+Changes to protected files require:
+
+1. Full understanding of dependencies
+2. Running complete test suite
+3. Manual QA verification
+
+## How to verify
+
+Before committing, confirm no unintended edits to protected files:
+
+```sh
+git diff --name-only HEAD -- \
+  packages/excalidraw/renderer/staticScene.ts \
+  packages/excalidraw/renderer/interactiveScene.ts \
+  packages/excalidraw/data/restore.ts \
+  packages/excalidraw/actions/manager.tsx \
+  packages/excalidraw/types.ts
+```
+
+- If the command prints any file, the change must be explicitly approved in the PR description
+- After an approved change: `yarn test:all` must pass and a manual QA pass is required

@@ -1,0 +1,50 @@
+---
+description: "Rules for the actions module (action dispatch system)"
+globs: packages/excalidraw/actions/**/*.ts, packages/excalidraw/actions/**/*.tsx
+alwaysApply: false
+---
+
+# Actions Module
+
+The actions module implements the custom state-management system for Excalidraw.
+All app state mutations flow through here.
+
+## Structure
+
+- Each action is a `register*` call returning an `Action` object
+- Register new actions in `packages/excalidraw/actions/index.ts`
+- Shared types live in `packages/excalidraw/actions/types.ts`
+- Dispatcher: `packages/excalidraw/actions/manager.tsx` (**protected — do not modify**)
+
+## Action Shape
+
+Each action must define at minimum:
+
+- `name` — unique, kebab-case identifier
+- `perform(elements, appState, formData, app)` — returns `{ elements?, appState?, commitToHistory? }`
+- `keyTest?` — keyboard shortcut matcher
+- `PanelComponent?` — optional UI renderer (React)
+- `trackEvent` — analytics tag (set to `false` to opt out)
+
+## Conventions
+
+- **Pure `perform`**: no network calls, no DOM reads, no `Math.random()` outside helpers
+- Always return **new** `elements`/`appState` — never mutate inputs
+- Set `commitToHistory: true` for user-visible state changes (add/remove/modify elements)
+- Set `commitToHistory: false` for transient UI state (hover, panel toggles)
+- Dispatch only via `actionManager.executeAction(...)` — never call `perform` directly from components
+
+## Don't
+
+- Do not add cross-cutting state outside `appState` / `elements`
+- Do not import from `excalidraw-app/` — actions must stay framework/app-agnostic
+- Do not introduce async `perform` without a clear pending-state story
+
+## How to verify
+
+- New action is registered: `rg -n "<actionName>" packages/excalidraw/actions/index.ts` returns a match
+- Dispatcher untouched: `git diff -- packages/excalidraw/actions/manager.tsx` is empty
+- No app-shell imports: `rg -n "from \"excalidraw-app" packages/excalidraw/actions` must be empty
+- Purity spot-check inside `actions/`: `rg -n "fetch\\(|localStorage|sessionStorage|document\\.|window\\.|Math\\.random\\(" packages/excalidraw/actions` — any hit must be justified
+- History flag intent: every new `perform` either returns `commitToHistory: true/false` explicitly or uses a shared helper
+- Tests pass: `yarn test:app --watch=false packages/excalidraw/actions`

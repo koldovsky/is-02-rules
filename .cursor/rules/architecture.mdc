@@ -1,0 +1,31 @@
+---
+description: "Architecture constraints for the project"
+globs: packages/**/*.ts, packages/**/*.tsx, excalidraw-app/**/*.ts, excalidraw-app/**/*.tsx
+alwaysApply: false
+---
+
+# Project Architecture
+
+## State Management
+
+- Custom state via actionManager — NOT Redux/Zustand/MobX
+- State updates: actionManager.dispatch() ONLY
+- State type: AppState (src/types.ts)
+
+## Rendering
+
+- Canvas 2D rendering — NOT React DOM for drawing
+- Render pipeline: Scene → renderScene() → canvas context
+- DO NOT use react-konva, fabric.js, pixi.js
+
+## Dependencies
+
+- No new npm packages without explicit approval
+- Check src/utils/ before adding external helpers
+
+## How to verify
+
+- State: `rg -n "useReducer|createContext|zustand|redux|mobx" packages excalidraw-app` — should return no matches for state management libs
+- Dispatch: `rg -n "\.perform\(" packages/excalidraw` outside `actions/manager.tsx` should be empty (actions run through `actionManager`)
+- Rendering: `rg -n "react-konva|fabric\.js|pixi" package.json packages excalidraw-app` must be empty
+- Dependencies: `git diff -- package.json '**/package.json'` shows no new deps (or an approval note in the PR)

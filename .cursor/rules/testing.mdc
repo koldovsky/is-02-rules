@@ -1,0 +1,49 @@
+---
+description: "Testing conventions (Vitest)"
+globs: packages/**/*.test.ts, packages/**/*.test.tsx, excalidraw-app/**/*.test.ts, excalidraw-app/**/*.test.tsx
+alwaysApply: false
+---
+
+# Testing
+
+Runner: **Vitest**. Tests are **colocated** next to the code under test.
+
+## Layout & Naming
+
+- `Foo.tsx` → `Foo.test.tsx` (same directory)
+- `foo.ts` → `foo.test.ts`
+- Snapshots live under `__snapshots__/` next to the test
+
+## Conventions
+
+- Use `describe` / `it` (not `test`)
+- No `.only`, no `.skip` committed — use `it.todo("...")` for planned tests
+- One behavior per `it`; prefer descriptive names: `it("locks selected element when L is pressed")`
+- Arrange / Act / Assert — keep each test self-contained
+- Reset shared state between tests (`beforeEach`) — never rely on prior test order
+
+## Do / Don't
+
+```ts
+it.only("renders", () => { /* ... */ });
+it.skip("todo later", () => { /* ... */ });
+```
+
+```ts
+it.todo("supports keyboard resize");
+it("renders with default props", () => { /* ... */ });
+```
+
+## Commands
+
+- Watch: `yarn test`
+- Single run: `yarn test:app --watch=false`
+- Update snapshots: `yarn test:update`
+- Full gate (typecheck + lint + prettier + unit): `yarn test:all`
+
+## How to verify
+
+- No `.only` / `.skip` committed: `rg -n "\\b(it|describe)\\.(only|skip)\\b" packages excalidraw-app` must be empty
+- Colocation: for each changed `Foo.tsx`/`foo.ts`, a `Foo.test.tsx`/`foo.test.ts` exists in the same directory (or `it.todo` is justified)
+- Suite passes: `yarn test:app --watch=false` exits 0
+- Full gate passes: `yarn test:all` exits 0
